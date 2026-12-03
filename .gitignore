@@ -1,0 +1,15 @@
+# DBeaver local workspace/settings
+.metadata/
+*.project
+*.db
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
