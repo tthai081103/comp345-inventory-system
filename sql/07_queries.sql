@@ -62,6 +62,7 @@ JOIN Categories c ON p.category_id = c.category_id
 ORDER BY w.warehouse_name, stock_status, p.product_name;
 
 
+
 -- ============================================================================
 -- QUERY 3: Customer Order Summary
 -- Purpose: Analyze customer purchasing activity
@@ -73,13 +74,12 @@ SELECT
     c.first_name,
     c.last_name,
     c.email,
-    COUNT(DISTINCT o.order_id) AS total_orders,
-    SUM(oi.quantity * oi.unit_price) AS total_spent,
+    COUNT(o.order_id) AS total_orders,
+    SUM(order_totals.order_total) AS total_spent,
     AVG(order_totals.order_total) AS average_order_value,
     MAX(o.order_date) AS most_recent_order
 FROM Customers c
 JOIN Orders o ON c.customer_id = o.customer_id
-JOIN Order_Items oi ON o.order_id = oi.order_id
 JOIN (
     SELECT
         order_id,
@@ -94,6 +94,7 @@ GROUP BY
     c.last_name,
     c.email
 ORDER BY total_spent DESC;
+
 
 
 -- ============================================================================
